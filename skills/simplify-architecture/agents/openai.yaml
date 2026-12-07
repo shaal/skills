@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simplify Architecture"
+  short_description: "Question big abstractions, cut branches and LOC, enforce strict types and AI lint rules"
+  default_prompt: "Use $simplify-architecture to audit big-picture abstractions, ruthlessly cut branches and LOC without degrading UX, introduce strictly typed discriminated unions, and install AI-agent linting guardrails."
