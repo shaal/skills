@@ -237,15 +237,7 @@ Install for Claude Code (or swap the agent for `codex`):
 npx skills add shaal/skills --skill simplify-architecture --agent claude-code --global
 ```
 
-Then ask the agent to simplify a codebase — for example, "use simplify-architecture on this repo" or "question every big picture abstraction, cut branches and LOC, enforce discriminated unions and AI linting rules". The agent:
-
-1. Runs the bundled `scripts/audit-metrics.mjs` to baseline non-test LOC, branch density, loose `{ success: boolean }` bags, `as unknown as` casts, and the largest monoliths.
-2. Flags UX- and performance-critical paths to preserve, deletes confirmed dead packages/exports, and installs deterministic AI guardrails (`STRICT_AI_FILES` ESLint rules, `tsconfig.strict.json` leaf ratchet, `Result<T, E>` discriminated unions, and a `check:arch` script).
-3. Decomposes top monoliths in verified waves and finishes with a full build, lint, strict typecheck, unit + integration test sweep, and before/after metrics report.
-
-Requirements:
-
-1. Node.js 18 or newer, for the bundled `scripts/audit-metrics.mjs` scanner.
+Questions big-picture abstractions, cuts branches and LOC without degrading UX, replaces loose boolean bags with discriminated unions, and installs current AI linting guardrails in verified waves.
 
 ## Add another skill
 
