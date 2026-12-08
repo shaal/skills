@@ -101,7 +101,7 @@ Desktop apps that start Claude Code, such as T3 Code, do not read shell aliases.
 | [grok](skills/grok/SKILL.md) | Asks Grok for a second opinion or an independent review from the shell (`grok -p`), then weighs its answer against Claude's own analysis. No manual copy-paste relay. |
 | [before-after-compare](skills/before-after-compare/SKILL.md) | Captures matched before/after screenshots of each changed UI region with agent-browser, checks they really differ, then builds one self-contained side-by-side HTML page with a one-line explanation per change. |
 | [user-flow-map](skills/user-flow-map/SKILL.md) | Maps every page, action, and user type of a website or repo into a swimlane user flow map (close to a service blueprint). Outputs an animated SVG for GitHub and an interactive HTML viewer for phones: Map or Focus view, step by step, pinch to zoom. Includes a renderer, a Playwright verifier, and an example. |
-| [simplify-architecture](skills/simplify-architecture/SKILL.md) | Questions big-picture abstractions, ruthlessly cuts branches and LOC without degrading UX, converts loose boolean result bags to discriminated unions, and installs strict TypeScript and ESLint AI-agent guardrails in verified waves. |
+| [simplify-architecture](skills/simplify-architecture/SKILL.md) | Questions every big-picture abstraction, cuts branches and LOC without degrading UX, enforces strictly typed discriminated unions, and looks up AI linting rules. |
 
 ### Cost-efficient agent tree
 
@@ -237,7 +237,7 @@ Install for Claude Code (or swap the agent for `codex`):
 npx skills add shaal/skills --skill simplify-architecture --agent claude-code --global
 ```
 
-Questions big-picture abstractions, cuts branches and LOC without degrading UX, replaces loose boolean bags with discriminated unions, and installs current AI linting guardrails in verified waves.
+Questions every big-picture abstraction, cuts branches and LOC without degrading UX, enforces strictly typed discriminated unions, and looks up AI linting rules.
 
 ## Add another skill
 
