@@ -101,6 +101,7 @@ Desktop apps that start Claude Code, such as T3 Code, do not read shell aliases.
 | [grok](skills/grok/SKILL.md) | Asks Grok for a second opinion or an independent review from the shell (`grok -p`), then weighs its answer against Claude's own analysis. No manual copy-paste relay. |
 | [before-after-compare](skills/before-after-compare/SKILL.md) | Captures matched before/after screenshots of each changed UI region with agent-browser, checks they really differ, then builds one self-contained side-by-side HTML page with a one-line explanation per change. |
 | [user-flow-map](skills/user-flow-map/SKILL.md) | Maps every page, action, and user type of a website or repo into a swimlane user flow map (close to a service blueprint). Outputs an animated SVG for GitHub and an interactive HTML viewer for phones: Map or Focus view, step by step, pinch to zoom. Includes a renderer, a Playwright verifier, and an example. |
+| [simplify-architecture](skills/simplify-architecture/SKILL.md) | Questions every big-picture abstraction, cuts branches and LOC without degrading UX, enforces strictly typed discriminated unions, and looks up AI linting rules. |
 
 ### Cost-efficient agent tree
 
@@ -227,6 +228,16 @@ Requirements:
 2. Playwright with Chromium and WebKit, for verification. The agent installs it in a scratch folder, not in your repo, and runs the verifier from there: `mkdir -p /tmp/flow-map-verify && cd /tmp/flow-map-verify && npm i playwright && npx playwright install chromium webkit`. Without Playwright, the agent can run `scripts/checks.js` (SVG) or `scripts/viewer-checks.js` (HTML) in any browser tool that runs JavaScript.
 
 To open the HTML viewer on a phone, use a URL, such as a local server on the same Wi-Fi or a private host. A file preview, such as iOS Quick Look, may not run the viewer's JavaScript. For a local server, copy only the HTML into an empty folder and serve that folder, because `python3 -m http.server` lists and serves everything in its directory.
+
+### Simplify architecture
+
+Install for Claude Code (or swap the agent for `codex`):
+
+```sh
+npx skills add shaal/skills --skill simplify-architecture --agent claude-code --global
+```
+
+Questions every big-picture abstraction, cuts branches and LOC without degrading UX, enforces strictly typed discriminated unions, and looks up AI linting rules.
 
 ## Add another skill
 
